@@ -9,3 +9,9 @@ artifacts/
 *.pt
 *.onnx
 .DS_Store
+
+# Sensitive vehicle registration certificate data (keep outside Git)
+datasets/vehicle_registration/train/
+datasets/vehicle_registration/val/
+datasets/vehicle_registration/test/
+datasets/vehicle_registration/annotations/*.jsonl
