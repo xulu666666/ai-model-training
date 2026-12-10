@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/raw/
+data/*/images/
+runs/
+artifacts/
+*.pt
+*.onnx
+.DS_Store
