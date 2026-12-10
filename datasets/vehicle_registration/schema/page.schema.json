@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vehicle Registration Page",
+  "type": "object",
+  "required": [
+    "image_id",
+    "document_id",
+    "file_name",
+    "page_index",
+    "page_type",
+    "quality"
+  ],
+  "properties": {
+    "image_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "file_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "page_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "page_type": {
+      "type": "string",
+      "enum": [
+        "vehicle_info",
+        "registration_record",
+        "transfer_record",
+        "change_record",
+        "mortgage_record",
+        "pledge_record",
+        "other",
+        "unknown"
+      ]
+    },
+    "rotation": {
+      "type": "integer",
+      "enum": [
+        0,
+        90,
+        180,
+        270
+      ]
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "blur": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "glare": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "perspective": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "occlusion": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "document_bbox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
