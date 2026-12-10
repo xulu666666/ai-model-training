@@ -1,0 +1,22 @@
+scene: vehicle_registration
+task: recognition
+seed: 42
+data:
+  train: data/vehicle_registration/train.tsv
+  val: data/vehicle_registration/val.tsv
+  test: data/vehicle_registration/test.tsv
+  charset: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  image_height: 32
+  image_width: 256
+  max_label_length: 64
+model:
+  name: crnn
+  channels: 1
+  hidden_size: 128
+train:
+  epochs: 30
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 4
+  device: auto
