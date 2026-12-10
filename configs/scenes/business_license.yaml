@@ -1,0 +1,22 @@
+scene: business_license
+task: recognition
+seed: 42
+data:
+  train: data/business_license/train.tsv
+  val: data/business_license/val.tsv
+  test: data/business_license/test.tsv
+  charset: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  image_height: 32
+  image_width: 256
+  max_label_length: 64
+model:
+  name: crnn
+  channels: 1
+  hidden_size: 128
+train:
+  epochs: 30
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 4
+  device: auto
