@@ -1,16 +1,54 @@
 datasets:
-  - id: iiit5k
-    name: IIIT5K-Words
-    task: scene_text_recognition
-    official_page: https://cvit.iiit.ac.in/research/projects/cvit-projects/the-iiit-5k-word-dataset
-    access: official_download
-    license_note: Check current research/commercial use terms.
-  - id: icdar15
-    name: ICDAR 2015
-    task: detection_and_recognition
-    official_page: https://rrc.cvc.uab.es/
-    access: challenge_portal
-    license_note: Follow challenge registration and dataset terms.
+  - id: vin_windshield_xagroup
+    name: XAGroup VIN plate
+    task: vin_region_detection
+    target_scene: windshield_vin_plate
+    official_page: https://universe.roboflow.com/xagroup/vin-plate
+    stated_images: 381
+    format: roboflow_yolo_detection
+    access: official_roboflow_export
+    license_note: Page shows CC BY 4.0; verify exact version, provenance, attribution and commercial-use terms before use.
+    supervision: bounding_boxes_only_until_verified
+    priority: audit_first
+  - id: vin_windshield_cheremushkin
+    name: CheremushkinS VIN number recognition
+    task: vin_region_detection
+    target_scene: windshield_vin_candidate_unverified
+    official_page: https://universe.roboflow.com/cheremushkins/vin-number-recognition
+    stated_images: 1331
+    displayed_images: 1440
+    format: roboflow_yolo_detection
+    access: official_roboflow_export
+    license_note: Page shows CC BY 4.0; verify exact version, provenance, attribution and commercial-use terms before use.
+    supervision: bounding_boxes_only_until_verified
+    priority: secondary_audit
+  - id: vin_windshield_ganesha
+    name: Ganesha VIN detection
+    task: vin_region_detection
+    target_scene: windshield_vin_candidate_unverified
+    official_page: https://universe.roboflow.com/ganesha-dqv0a/vin-i2j6s
+    stated_images: 123
+    format: roboflow_detection
+    access: official_roboflow_export
+    license_note: Page shows CC BY 4.0; verify exact version, provenance, attribution and commercial-use terms before use.
+    supervision: bounding_boxes_only_until_verified
+    priority: supplemental
+  - id: vin_text_synthetic_source
+    name: sen4ik vin-test-data
+    task: vin_string_corpus
+    official_page: https://github.com/sen4ik/vin-test-data
+    access: git_or_release
+    license_note: README reports CC BY 4.0 for data and MIT for code; verify upstream terms.
+    supervision: text_only_no_images
+    priority: synthetic_label_source
+  - id: private_windshield_vin
+    name: User-owned windshield VIN photographs
+    task: scene_specific_ocr
+    target_scene: windshield_vin_plate
+    access: local_only
+    license_note: Confirm consent, lawful basis and retention; never commit raw images or VINs.
+    supervision: image_plus_human_verified_17_char_transcription
+    priority: highest_for_final_accuracy
   - id: mjsynth
     name: MJSynth / Synth90k
     task: synthetic_text_recognition
@@ -29,12 +67,6 @@ datasets:
     official_page: https://github.com/detectRecog/CCPD
     access: git_or_release
     license_note: Review repository and dataset license, especially commercial use.
-  - id: rects_lsvt
-    name: ReCTS / LSVT
-    task: chinese_scene_text
-    official_page: https://rrc.cvc.uab.es/
-    access: challenge_portal
-    license_note: Follow official challenge terms.
   - id: private_business_data
     name: User-owned business data
     task: scene_specific
