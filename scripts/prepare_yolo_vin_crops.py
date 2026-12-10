@@ -59,7 +59,7 @@ def main():
                 class_name = class_list[cls] if isinstance(class_list, list) and cls < len(class_list) else class_list.get(cls, class_list.get(str(cls), "")) if isinstance(class_list, dict) else ""
                 if str(class_name).lower() not in names:
                     continue
-            elif names and names != {"vin"}:
+            elif names:
                 raise SystemExit("For custom --class-names, dataset-root/data.yaml with class names is required.")
             x1 = max(0, int((xc - bw / 2 - a.padding * bw) * w))
             y1 = max(0, int((yc - bh / 2 - a.padding * bh) * h))
