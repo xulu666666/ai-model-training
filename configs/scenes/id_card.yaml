@@ -1,0 +1,22 @@
+scene: id_card
+task: recognition
+seed: 42
+data:
+  train: data/id_card/train.tsv
+  val: data/id_card/val.tsv
+  test: data/id_card/test.tsv
+  charset: "0123456789Xx"
+  image_height: 32
+  image_width: 320
+  max_label_length: 64
+model:
+  name: crnn
+  channels: 1
+  hidden_size: 128
+train:
+  epochs: 30
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 4
+  device: auto
