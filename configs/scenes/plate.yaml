@@ -1,0 +1,22 @@
+scene: plate
+task: recognition
+seed: 42
+data:
+  train: data/plate/train.tsv
+  val: data/plate/val.tsv
+  test: data/plate/test.tsv
+  charset: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ京沪津渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼使领警学港澳"
+  image_height: 48
+  image_width: 192
+  max_label_length: 12
+model:
+  name: crnn
+  channels: 1
+  hidden_size: 128
+train:
+  epochs: 30
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 4
+  device: auto
