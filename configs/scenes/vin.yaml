@@ -1,14 +1,14 @@
-scene: vin
+scene: vin_windshield
 task: recognition
 seed: 42
 data:
-  train: data/vin/train.tsv
-  val: data/vin/val.tsv
-  test: data/vin/test.tsv
+  train: data/vin_windshield/train.tsv
+  val: data/vin_windshield/val.tsv
+  test: data/vin_windshield/test.tsv
   charset: "0123456789ABCDEFGHJKLMNPRSTUVWXYZ"
-  image_height: 32
-  image_width: 256
-  max_label_length: 24
+  image_height: 48
+  image_width: 384
+  max_label_length: 17
 model:
   name: crnn
   channels: 1
