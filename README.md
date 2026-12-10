@@ -25,9 +25,9 @@
 ```bash
 bash scripts/setup_venv.sh
 source .venv/bin/activate
-python scripts/make_toy_dataset.py --scene vin --count 120
+python scripts/make_toy_dataset.py --scene vin_windshield --count 120
 python scripts/check_dataset.py --config configs/scenes/vin.yaml --split train
-python -m ocr_cpu_lab.train --config configs/scenes/vin.yaml --output runs/vin/smoke
+python -m ocr_cpu_lab.train --config configs/scenes/vin.yaml --output runs/vin_windshield/smoke
 ```
 
 合成数据只验证训练链路，不代表真实识别效果。真实数据格式为 UTF-8 TSV，每行 `image_path<TAB>label`，图片放在对应数据目录。
