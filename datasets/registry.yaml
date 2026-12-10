@@ -1,0 +1,42 @@
+datasets:
+  - id: iiit5k
+    name: IIIT5K-Words
+    task: scene_text_recognition
+    official_page: https://cvit.iiit.ac.in/research/projects/cvit-projects/the-iiit-5k-word-dataset
+    access: official_download
+    license_note: Check current research/commercial use terms.
+  - id: icdar15
+    name: ICDAR 2015
+    task: detection_and_recognition
+    official_page: https://rrc.cvc.uab.es/
+    access: challenge_portal
+    license_note: Follow challenge registration and dataset terms.
+  - id: mjsynth
+    name: MJSynth / Synth90k
+    task: synthetic_text_recognition
+    official_page: https://www.robots.ox.ac.uk/~vgg/data/text/
+    access: official_download
+    license_note: Check VGG terms; do not redistribute raw data.
+  - id: synthtext
+    name: SynthText
+    task: synthetic_text_detection
+    official_page: https://www.robots.ox.ac.uk/~vgg/data/scenetext/
+    access: official_download
+    license_note: Check VGG terms.
+  - id: ccpd
+    name: CCPD
+    task: license_plate_detection_and_recognition
+    official_page: https://github.com/detectRecog/CCPD
+    access: git_or_release
+    license_note: Review repository and dataset license, especially commercial use.
+  - id: rects_lsvt
+    name: ReCTS / LSVT
+    task: chinese_scene_text
+    official_page: https://rrc.cvc.uab.es/
+    access: challenge_portal
+    license_note: Follow official challenge terms.
+  - id: private_business_data
+    name: User-owned business data
+    task: scene_specific
+    access: local_only
+    license_note: Confirm consent and permitted processing; mask sensitive fields.
