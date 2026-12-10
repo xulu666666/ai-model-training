@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vehicle Registration Document",
+  "type": "object",
+  "required": [
+    "document_id",
+    "document_type",
+    "image_count",
+    "split"
+  ],
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_type": {
+      "type": "string",
+      "const": "vehicle_registration"
+    },
+    "image_source": {
+      "type": "string",
+      "enum": [
+        "mobile_photo",
+        "scan",
+        "other"
+      ]
+    },
+    "image_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "page_completeness": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "incomplete",
+        "unknown"
+      ]
+    },
+    "document_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "train",
+        "val",
+        "test"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
