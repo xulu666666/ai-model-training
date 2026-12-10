@@ -1,22 +1,41 @@
 scene: vehicle_registration
-task: recognition
+task: document_ocr
+description: Multi-page mobile-photo vehicle registration certificate key-field extraction.
 seed: 42
+input:
+  mode: multi_page_images
+  image_extensions: [".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"]
+  preserve_original: true
 data:
-  train: data/vehicle_registration/train.tsv
-  val: data/vehicle_registration/val.tsv
-  test: data/vehicle_registration/test.tsv
-  charset: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-  image_height: 32
-  image_width: 256
-  max_label_length: 64
-model:
-  name: crnn
-  channels: 1
-  hidden_size: 128
-train:
-  epochs: 30
-  batch_size: 64
-  learning_rate: 0.001
-  weight_decay: 0.0001
-  num_workers: 4
-  device: auto
+  root: datasets/vehicle_registration
+  documents: datasets/vehicle_registration/annotations/documents.jsonl
+  pages: datasets/vehicle_registration/annotations/pages.jsonl
+  fields: datasets/vehicle_registration/annotations/fields.jsonl
+  split_group_key: document_id
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+preprocessing:
+  auto_rotate: true
+  perspective_correction: true
+  quality_checks: [blur, glare, perspective, occlusion]
+  backend: opencv
+ocr:
+  engine: paddleocr
+  baseline: ppocrv6_small_det_rec
+  alternatives: [ppocrv4_mobile_rec, ppocrv6_small_rec]
+  language: ch
+  device: cpu
+  fine_tune: false
+classification:
+  enabled: rules_first
+  labels: [vehicle_info, registration_record, transfer_record, change_record, mortgage_record, pledge_record, other, unknown]
+extraction:
+  strategy: dictionary_rules
+  normalize_dates: true
+  merge_across_pages: true
+  keep_raw_text: true
+  keep_source_region: true
+evaluation:
+  group_by: document_id
+  metrics: [page_classification_accuracy, field_precision, field_recall, field_exact_match, vin_exact_match, record_extraction_f1, document_key_field_exact_match, manual_review_rate, latency_ms_per_document]
